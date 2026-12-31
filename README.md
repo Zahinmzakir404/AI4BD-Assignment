@@ -6,12 +6,6 @@ A small digit-recognition component that predicts a digit, reports its confidenc
 
 Can noise augmentation make a lightweight classifier more reliable on noisy digits?
 
-## Source
-
-C. M. Bishop (1995). *Training with Noise is Equivalent to Tikhonov Regularization.* Neural Computation 7(1), 108–116. https://doi.org/10.1162/neco.1995.7.1.108
-
-**Idea:** adding noise to training inputs acts like regularization, which can improve generalization. The analysis is for small noise and mainly a sum-of-squares error. Applying it to logistic regression with σ = 0.20 is therefore a motivation to test, not a guarantee.
-
 ## Hypothesis
 
 Training Logistic Regression on clean and noisy copies of the training data will raise noisy accuracy with little loss in clean accuracy.
@@ -130,16 +124,3 @@ The model is trained once and is not retrained for each prediction.
 - `matplotlib` for plots only
 - `notebook` and `nbconvert` to run the notebook locally
 
-## Trade-offs and limitations
-
-- A higher threshold lets through fewer errors but sends more images to human review.
-- The 5% target was set on validation data and does not guarantee the same rate elsewhere.
-- Training and evaluation use the same noise type and level. Blur, shifts, rotation and other noise levels are untested.
-- Input checks cover format only. A blank or non-digit 8×8 image still gets a digit.
-- The results come from one small dataset, one split and one noise seed.
-
-## AI-use disclosure
-
-An AI assistant (Claude) helped to plan the work and drafted the notebook, the code and this README.
-
-*TODO: describe what you checked, ran and changed yourself.*
